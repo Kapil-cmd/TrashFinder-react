@@ -1,0 +1,173 @@
+.heads {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+input[type="text"],
+textarea,
+select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 100%;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+textarea {
+  resize: none;
+  min-height: 100px;
+}
+
+.imagePreview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.imageContainer {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.previewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+.fileUploadInput {
+  display: none;
+}
+
+.fileUploadLabel {
+  display: inline-block;
+  background-color: brown;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  width: fit-content;
+}
+
+.fileUploadLabel:hover {
+  background-color: #8b4513;
+  transform: scale(1.03);
+}
+
+/* .removeBtn {
+  position: absolute;
+  top: -6px;
+  right: -15px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 90%;
+  align-items: center;
+  justify-items: center;
+  width: 1px;
+  height: 20px;
+  font-size: 12px;
+  cursor: pointer;
+} */
+.removeBtn{
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  border-radius: 50%;
+  background-color: red;
+  height: 30px;
+  /* width: 10px; */
+  font-size: 12px;
+  cursor: pointer;
+}
+.removeBtn:hover {
+  background: darkred;
+}
+
+.progress {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.message {
+  font-size: 14px;
+  color: #555;
+  text-align: center;
+}
+
+.submitBtn,
+.back {
+  margin-top: 10px;
+  padding: 10px 0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  color: white;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+.submitBtn {
+  background: #007bff;
+}
+
+.submitBtn:hover {
+  background: #0056b3;
+}
+
+.back {
+  background-color: brown;
+}
+
+.back:hover {
+  background-color: black;
+  color: goldenrod;
+}
+
+@media (max-width: 768px) {
+  .formGroup {
+    padding: 20px;
+  }
+
+  .fileUploadLabel {
+    width: 100%;
+  }
+
+  .imageContainer {
+    width: 80px;
+    height: 80px;
+  }
+}

@@ -1,0 +1,60 @@
+/* ---------- General Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  font-family: monospace;
+  background-color: #f8f9fa;
+  overflow-x: hidden;
+}
+
+/* ---------- Layout Wrapper ---------- */
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ---------- Wrapper (Sidebar + Content) ---------- */
+.wrapper {
+  display: flex;
+  margin-top: 70px; /* height of horizontal navbar */
+  height: calc(100vh - 70px);
+  overflow: hidden;
+}
+
+/* ---------- Main Content ---------- */
+.mainContent {
+  flex: 1;
+  margin-left: 220px; /* width of vertical sidebar */
+  padding: 20px;
+  background-color: #f8f9fa;
+  width: calc(100% - 220px);
+  min-height: calc(100vh - 70px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ---------- Responsive Fixes ---------- */
+@media (max-width: 992px) {
+  .mainContent {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .mainContent {
+    padding: 10px;
+  }
+}

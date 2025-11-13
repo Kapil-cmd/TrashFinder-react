@@ -1,0 +1,271 @@
+/* ---------- Base ---------- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: monospace;
+  background-color: #f8f9fa;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* ---------- Horizontal Navbar ---------- */
+.horizontal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #90ee90; /* light green */
+  color: #222;
+  padding: 0 30px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f4b26;
+}
+
+/* ---------- Search ---------- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-grow: 1;
+  max-width: 500px;
+  margin: 0 40px;
+}
+
+.search input {
+  height: 35px;
+  width: 100%;
+  border: 1.8px solid #2f4f2f;
+  border-radius: 8px;
+  padding: 0 10px;
+  background-color: #fff;
+  color: #333;
+}
+
+.search input::placeholder {
+  color: #666;
+}
+
+.search button {
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1f4b26;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 16px;
+  transition: all 0.3s ease;
+}
+
+.search button:hover {
+  background-color: #145a32;
+}
+
+/* ---------- Right Section ---------- */
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.greet {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f4b26;
+}
+
+/* ---------- Bell Icon ---------- */
+.bellContainer {
+  position: relative;
+  cursor: pointer;
+}
+
+.bell {
+  font-size: 26px;
+  color: #1f4b26;
+  transition: color 0.3s ease;
+}
+
+.bell:hover {
+  color: #145a32;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background-color: #e53935;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+  min-width: 16px;
+  text-align: center;
+}
+
+/* ---------- Notification Box ---------- */
+.notificationBox {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 260px;
+  background-color: #fff;
+  border: 1px solid #1f4b26;
+  border-radius: 10px;
+  color: #1f4b26;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+.notificationBox ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.notificationBox li {
+  padding: 10px 14px;
+  border-bottom: 1px solid #90ee90;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.notificationBox li:last-child {
+  border-bottom: none;
+}
+
+.notificationBox li:hover {
+  background-color: #eafbea;
+}
+
+/* ---------- Profile Section ---------- */
+.profileContainer {
+  cursor: pointer;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #1f4b26;
+  transition: transform 0.2s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+}
+
+.profileBox {
+  position: fixed;
+  top: 72px;
+  right: 10px;
+  width: 160px;
+  background-color: #fff;
+  border: 1px solid #1f4b26;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  z-index: 2000;
+}
+
+.profileBox table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.profileBox td {
+  padding: 10px;
+  color: #1f4b26;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 1px solid #90ee90;
+  transition: background-color 0.3s ease;
+}
+
+.profileBox td:hover {
+  background-color: #eafbea;
+}
+
+/* ---------- Vertical Sidebar ---------- */
+.vertical {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 220px;
+  height: calc(100vh - 70px);
+  background-color: #d9fdd3;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  z-index: 900;
+}
+
+.verticalnav {
+  display: flex;
+  flex-direction: column;
+}
+
+.verticalnav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.verticalnav li {
+  width: 100%;
+}
+
+.verticalnav a {
+  display: block;
+  width: 100%;
+  padding: 14px 25px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f4b26;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-bottom: 1px solid #b7e4b6;
+}
+
+.verticalnav a:hover {
+  background-color: #90ee90;
+  color: #0b3d02;
+}
+
+.activeNav {
+  background-color: lightpink;
+  color: white;
+}
+
+/* ---------- Main Content Wrapper ---------- */
+.wrapper {
+  display: flex;
+  margin-top: 70px;
+  height: calc(100vh - 70px);
+}
+
+.mainContent {
+  margin-left: 220px;
+  padding: 20px;
+  width: calc(100% - 220px);
+  background-color: #f8f9fa;
+  overflow-y: auto;
+  min-height: calc(100vh - 70px);
+}
