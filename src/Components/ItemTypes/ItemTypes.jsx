@@ -1,18 +1,31 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./ItemTypes.module.css";
+import axios from "axios";
 
 function ItemTypes() {
   const navigate = useNavigate();
-  const [itemTypes, setItemTypes] = useState("");
+  const [itemTypesList, setItemTypesList] = useState([]);
+  const[itemTypes,setItemTypes] = useState("");
 
   useEffect(() => {
     document.title = "Item Types";
+    getItemTypeList();
   }, []);
 
   const handleAddClick = () => {
     navigate("/itemtype/additemtype");
+
   };
+
+  async function getItemTypeList(){
+    var response = await axios.get("https://localhost:44335/apiv1/List/GetItemTypeList")
+    .then((res) =>{
+        console.log(res.data);
+        setItemTypesList(res.data?.data)
+    })
+    .catch((error) => console.log("Unable to get list",error));
+  }
 
   return (
     <div className={styles.pageWrapper}>
@@ -43,8 +56,10 @@ function ItemTypes() {
             </tr>
           </thead>
           <tbody>
+            {itemTypesList.length > 0 && (
+              itemTypesList.map((items,i) =>{
             <tr>
-              <td>1</td>
+              <td>{i}</td>
               <td>Furnitures</td>
               <td>Items related to home and office furnishings</td>
               <td>
@@ -52,6 +67,8 @@ function ItemTypes() {
                 <button>Delete</button>
               </td>
             </tr>
+              })
+            )}
           </tbody>
         </table>
       </div>

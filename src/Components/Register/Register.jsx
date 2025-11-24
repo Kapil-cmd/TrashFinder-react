@@ -78,8 +78,8 @@ function Register() {
             }
           );
 
+          setErrorMessage(response.data.message);
           console.log("Register Success:", response.data);
-          setErrorMessage(response.data.status);
 
         }catch(error){
           console.error("Register Error:", error.response.data || error.message);

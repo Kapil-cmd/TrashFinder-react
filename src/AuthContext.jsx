@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect } from "react";
+import Cookies from "js-cookie";
 
 export const AuthContext = createContext();
 
@@ -6,17 +7,21 @@ export const AuthProvider = ({ children }) => {
   const [authData, setAuthData] = useState(null);
 
   useEffect(() => {
-    const storedData = localStorage.getItem("authData");
-    if (storedData) {
-      setAuthData(JSON.parse(storedData));
+    const stored = Cookies.get("authData");
+    if (stored) {
+      setAuthData(JSON.parse(stored));
     }
   }, []);
 
   useEffect(() => {
     if (authData) {
-      localStorage.setItem("authData", JSON.stringify(authData));
+      Cookies.set("authData", JSON.stringify(authData), {
+        expires: 7,  
+        secure: true,
+        sameSite: "Strict"
+      });
     } else {
-      localStorage.removeItem("authData");
+      Cookies.remove("authData");
     }
   }, [authData]);
 

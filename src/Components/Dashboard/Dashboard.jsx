@@ -42,7 +42,7 @@ const { authData, setAuthData } = useContext(AuthContext);
 
       <div className={styles.search}>
         <input type="text" placeholder="Search..." />
-        <button type="button">Search</button>
+        {/* <button type="button">Search</button> */}
       </div>
 
       <p className={styles.greet}>Welcome {authData?.userName}</p>

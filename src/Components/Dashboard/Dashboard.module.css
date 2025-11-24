@@ -37,47 +37,49 @@ body {
   color: #1f4b26;
 }
 
-/* ---------- Search ---------- */
+
 .search {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-grow: 1;
+  align-items: center;   
+  gap: 8px;              
+  flex: 1 1 auto;        
   max-width: 500px;
-  margin: 0 40px;
+  margin-left: 40px;     
+  margin-right: 40px;
 }
 
 .search input {
-  height: 35px;
-  width: 100%;
+  flex: 1;         
+  height: 36px;    
+  padding: 0 10px;
   border: 1.8px solid #2f4f2f;
   border-radius: 8px;
-  padding: 0 10px;
   background-color: #fff;
   color: #333;
 }
 
-.search input::placeholder {
-  color: #666;
-}
-
 .search button {
-  height: 36px;
+  height: 36px;    
+  padding: 0 16px;
   border: none;
   border-radius: 8px;
   background-color: #1f4b26;
   color: #fff;
   font-weight: 600;
   cursor: pointer;
-  padding: 0 16px;
   transition: all 0.3s ease;
 }
 
+
+
+.search input::placeholder {
+  color: #666;
+}
 .search button:hover {
   background-color: #145a32;
 }
 
-/* ---------- Right Section ---------- */
+
 .rightSection {
   display: flex;
   align-items: center;
@@ -90,7 +92,7 @@ body {
   color: #1f4b26;
 }
 
-/* ---------- Bell Icon ---------- */
+
 .bellContainer {
   position: relative;
   cursor: pointer;
@@ -120,7 +122,6 @@ body {
   text-align: center;
 }
 
-/* ---------- Notification Box ---------- */
 .notificationBox {
   position: absolute;
   top: 55px;
@@ -155,7 +156,6 @@ body {
   background-color: #eafbea;
 }
 
-/* ---------- Profile Section ---------- */
 .profileContainer {
   cursor: pointer;
 }
@@ -204,7 +204,7 @@ body {
   background-color: #eafbea;
 }
 
-/* ---------- Vertical Sidebar ---------- */
+
 .vertical {
   position: fixed;
   top: 70px;
@@ -254,7 +254,7 @@ body {
   color: white;
 }
 
-/* ---------- Main Content Wrapper ---------- */
+
 .wrapper {
   display: flex;
   margin-top: 70px;

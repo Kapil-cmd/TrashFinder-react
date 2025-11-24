@@ -47,22 +47,23 @@ function Login() {
         data,
         {
           headers: { "Content-Type": "application/json" },
+          withCredentials : true
         }
       );
 
       console.log("Login success:", response.data);
       const datas = {
-        userId : response.data.data.userId,
-        userName : response.data.data.userName,
-        token : response.data.data.token,
-        imageUrl : response.data.data.imageUrl,
-        isVerified : response.data.data.isVerified,
-        emailAddress : response.data.data.emailAddress
+        userId : response.data.userId,
+        userName : response.data.userName,
+        token : response.data.token,
+        imageUrl : response.data.imageUrl,
+        isVerified : response.data.isVerified,
+        emailAddress : response.data.emailAddress
       };
 
       setAuthData(datas);
       setStatus (response.data.status);
-      if(status === "000"){
+      if(response.data.status === "000"){
           navigate("/dashboard");
       }
       setMessage(response.data.message);
